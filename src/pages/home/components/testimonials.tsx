@@ -38,7 +38,7 @@ const Testimonial = ({ i }: { i: { tag: string, quote: string, person: string, r
                     <h3 className="text-md text-white">{i.tag}</h3>
                 </div>
                 <h3 className="text-2xl font-albra">{i.quote}</h3>
-                <p className="text-body/medium text-gray-primary opacity-40">{i.role}</p>
+                <p className="text-xl text-gray-primary opacity-40">{i.role}</p>
             </div>
             <img
                 src={i.companyLogo}
