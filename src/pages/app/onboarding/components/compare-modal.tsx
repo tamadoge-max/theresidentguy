@@ -7,7 +7,7 @@ const ListItem = ({ icon, title, description }: { icon: string, title: string, d
     <li className="flex items-center justify-between">
         <div className="flex items-center justify-center">
             <div className="flex w-6 items-center">
-                {icon === "Check" ? <div className="text-green-600"><Icon icon={icon} /></div> : <Icon className="text-danger" icon={icon} />}
+            {icon === "Check" ? <div className="text-green-600"><Icon icon={icon} /></div> : <Icon className="text-danger" icon={icon} />}
             </div>
             <div className="ml-2 flex flex-1 flex-col">
                 <h5 className="flex items-center text-lg text-slate-700">{title}</h5>
@@ -34,7 +34,7 @@ const CompareModal = ({ showModal, onClose }: { showModal: boolean, onClose: Voi
                                 <div className="mt-2 text-sm text-slate-400">AI copilot for 1-4 interviews per month. Experience the AI magic of Interview Copilot™.</div>
                                 <div className="mt-6">
                                     <div className="relative flex w-full flex-row items-center justify-start tracking-tight text-gray-900">
-                                        <span><span className="text-sm">$</span> <span className="text-5xl font-extrabold">148</span></span>
+                                        <span><span className="text-sm">$</span> <span className="text-5xl font-extrabold">96</span></span>
                                         <span className="ml-3 flex flex-col items-start justify-start text-sm"><span>Per Month</span><span>Billed Monthly</span></span>
                                     </div>
                                     <ul className="mt-4 space-y-4 border-t pt-6 text-sm">
@@ -50,7 +50,7 @@ const CompareModal = ({ showModal, onClose }: { showModal: boolean, onClose: Voi
                                 <div className="mt-2 text-sm text-slate-400">3-month copilot for unlimited interviews—full support to land your dream job.</div>
                                 <div className="mt-6">
                                     <div className="relative flex w-full flex-row items-center justify-start tracking-tight text-gray-900">
-                                        <span><span className="text-sm">$</span> <span className="text-5xl font-extrabold">96</span></span>
+                                        <span><span className="text-sm">$</span> <span className="text-5xl font-extrabold">148</span></span>
                                         <span className="ml-3 flex flex-col items-start justify-start text-sm"><span>Per Month</span><span>Billed Quarterly</span></span>
                                     </div>
                                     <ul className="mt-4 space-y-4 border-t pt-6 text-sm">
