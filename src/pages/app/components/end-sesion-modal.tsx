@@ -3,10 +3,18 @@ import React from "react";
 import Modal from "../../../components/modal";
 import Icon from "../../../components/icon";
 import { languages } from "./data.d";
+import { restApi } from "../../../context/restApi";
+import { showToast } from "../../../context/helper";
 
-const EndSessionModal = ({ isOpen, onClose, setEndInterview }: { isOpen: boolean; onClose: VoidFunction, setEndInterview: Function }) => {
+const EndSessionModal = ({ isOpen, onClose, setEndInterview, interviewId }: { 
+    isOpen: boolean; 
+    onClose: VoidFunction; 
+    setEndInterview: Function;
+    interviewId?: string;
+}) => {
 
     const modalRef = React.useRef<HTMLDivElement>(null);
+    const [isLeavingInterview, setIsLeavingInterview] = React.useState(false);
     
     React.useEffect(() => {
 
@@ -22,6 +30,36 @@ const EndSessionModal = ({ isOpen, onClose, setEndInterview }: { isOpen: boolean
             document.removeEventListener("mousedown", onModal);
         };
     })
+
+    const handleEndInterview = async () => {
+        if (!interviewId) {
+            console.error("No interview ID provided");
+            showToast("Error: No interview ID found", "error");
+            return;
+        }
+
+        setIsLeavingInterview(true);
+        
+        try {
+            const response = await restApi.leaveInterview(interviewId, 'leave');
+            
+            if (response.status === 200) {
+              // Clear interview state from localStorage
+              localStorage.removeItem('currentInterview');
+              
+              onClose();
+              setEndInterview(true);
+            } else {
+                console.error('Failed to complete interview:', response.data?.msg || response.msg);
+                showToast(response.data?.msg || response.msg || 'Failed to complete interview', 'error');
+            }
+        } catch (error) {
+            console.error('Error completing interview:', error);
+            showToast('An error occurred while completing the interview', 'error');
+        } finally {
+            setIsLeavingInterview(false);
+        }
+    };
 
     return (
         <Modal>
@@ -39,10 +77,15 @@ const EndSessionModal = ({ isOpen, onClose, setEndInterview }: { isOpen: boolean
                             <div className="text-2xl font-bold">End Session</div>
                             <div className="text-lg text-gray-500">Are you sure you want to end this interview session?</div>
                             <div className="flex justify-end gap-4 mt-4">
-                                <button onClick={() => {
-                                    onClose();
-                                    setEndInterview(true);
-                                }} className="border border-slate-500 text-black font-semibold px-4 py-2 rounded-md">Yes, End it</button>
+                                <button 
+                                    onClick={handleEndInterview}
+                                    disabled={isLeavingInterview}
+                                    className={`border border-slate-500 text-black font-semibold px-4 py-2 rounded-md ${
+                                        isLeavingInterview ? 'opacity-50 cursor-not-allowed' : ''
+                                    }`}
+                                >
+                                    {isLeavingInterview ? 'Ending...' : 'Yes, End it'}
+                                </button>
                                 <button onClick={onClose} className="bg-sky-500 text-white font-semibold px-4 py-2 rounded-md">No, Continue this session</button>
                             </div>
                         </div>
