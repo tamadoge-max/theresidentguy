@@ -33,7 +33,7 @@ const InterviewModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: VoidFun
   const [status, setStatus] = React.useState<DropdownStatus>({
     resume: {
       value: "",
-      data: ["resume1.doc", "resume2.doc"],
+      data: [],
       prefix: "Select your resume",
     },
     role: {
@@ -65,6 +65,43 @@ const InterviewModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: VoidFun
     timezone: "UTC+00:00 Europe/London"
   })
   const [isCreatingMockInterview, setIsCreatingMockInterview] = React.useState(false);
+  const [uploadedDocs, setUploadedDocs] = React.useState<string[]>([]);
+
+  // Fetch uploaded documents when modal opens
+  React.useEffect(() => {
+    if (isOpen) {
+      fetchUploadedDocuments();
+    }
+  }, [isOpen]);
+  
+  const fetchUploadedDocuments = async () => {
+    try {
+      const response = await restApi.postRequest('get-documents');
+      if (response.status === 200 && response.data?.data) {
+        const docNames = response.data.data.map((doc: any) => doc.filename);
+        setUploadedDocs(docNames);
+
+        // Update the resume dropdown data
+        setStatus(prev => ({
+          ...prev,
+          resume: {
+            ...prev.resume,
+            data: docNames.length > 0 ? docNames : ["No documents uploaded"]
+          }
+        }));
+      }
+    } catch (error) {
+      console.error('Error fetching documents:', error);
+      // Set fallback data if fetch fails
+      setStatus(prev => ({
+        ...prev,
+        resume: {
+          ...prev.resume,
+          data: ["No documents available"]
+        }
+      }));
+    }
+  };
 
   const onHandle = (v: string, obk: keyof DropdownStatus) => {
     setStatus((prevStatus) => ({

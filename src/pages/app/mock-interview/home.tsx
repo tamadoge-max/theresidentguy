@@ -182,10 +182,10 @@ const MockInterview = () => {
             <div className="w-full relative flex flex-1 flex-col gap-3 p-4 pb-16 lg:gap-4 lg:p-10 lg:pl-14 md:max-h-screen">
                 <div>
                     <h1 className="text-left text-3xl font-semibold leading-8">
-                        Mock Interview
+                        Real-time Mock Interview
                     </h1>
                     <div className="mt-4 max-w-[640px] text-lg font-medium leading-6 text-slate-700">
-                        Prepare for the interview in advance and get yourself in the best possible state.
+                        Experience real-time interview simulation with instant feedback and adaptive questions.
                     </div>
                 </div>
                 <div className="mb-4 flex-col justify-between gap-4 sm:flex md:flex-row">
@@ -200,7 +200,7 @@ const MockInterview = () => {
                         >
                             <Icon icon="MockInterview" />
                             <span className="text-sm font-medium">
-                                {state.isLeaveInterview.status ? 'Interview in Progress' : 'Start Mock Interview'}
+                                {state.isLeaveInterview.status ? 'Interview in Progress' : 'Start Real-time Mock Interview'}
                             </span>
                         </button>
                     </div>
@@ -226,7 +226,7 @@ const MockInterview = () => {
                         >
                             <Icon icon="New" className="text-white" />
                             <span className="text-lg font-medium text-slate-50">
-                                {state.isLeaveInterview.status ? 'Interview in Progress' : 'Mock Interview'}
+                                {state.isLeaveInterview.status ? 'Interview in Progress' : 'Real-time Mock Interview'}
                             </span>
                         </button>
                     </div>
@@ -259,7 +259,7 @@ const MockInterview = () => {
                                 <tbody className="[&_tr:last-child]:border-0">
                                     <tr className="border-b transition-colors hover:bg-slate-500/50">
                                         <td colSpan={4} className="p-8 text-center text-slate-500">
-                                            No mock interviews found. Start your first mock interview!
+                                            No real-time mock interviews found. Start your first real-time mock interview!
                                         </td>
                                     </tr>
                                 </tbody>
@@ -270,7 +270,7 @@ const MockInterview = () => {
                                             <td className="p-2 align-middle">
                                                 <span className="inline-block max-w-64 truncate">
                                                     <div className="font-semibold">{interview.title || 'Untitled Interview'}</div>
-                                                    <div className="text-[11px] text-slate-500">Mock Interview</div>
+                                                    <div className="text-[11px] text-slate-500">Real-time Mock Interview</div>
                                                 </span>
                                             </td>
                                             <td className="p-2 align-middle hidden sm:table-cell">
@@ -317,7 +317,7 @@ const MockInterview = () => {
                                     <div className="font-base truncate font-semibold text-slate-900">
                                         {interview.title || 'Untitled Interview'}
                                     </div>
-                                    <div className="font-base text-slate-400">Mock Interview</div>
+                                    <div className="font-base text-slate-400">Real-time Mock Interview</div>
                                     <div className="font-base text-slate-400">{formatDate(interview.created_at)}</div>
                                     <div className="mt-2">
                                         <span className="inline-flex items-center rounded-xl border border-slate-100 bg-white px-2.5 py-1.5">
