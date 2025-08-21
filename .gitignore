@@ -13,7 +13,6 @@ dist-ssr
 *.local
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -23,6 +22,9 @@ dist-ssr
 *.sln
 *.sw?
 
-.env
 
 *config.json
+temp_auto_push.bat
+temp_interactive_push.bat
+branch_structure.json
+config.bat
